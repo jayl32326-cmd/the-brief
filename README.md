@@ -6,8 +6,8 @@ A single HTML file that checks a request against the seven circumstances classic
 make an account complete — who, what, where, by what means, why, how, when — and shows you which
 ones you left out.
 
-No model. No network call. No account. Nothing uploaded. Open `index.html` and it works, including
-with the network cable out.
+No model. No account. Nothing you paste is uploaded. Open `index.html` and the tool works, including
+with the network cable out (the only network use is the demand counter described under Privacy).
 
 ```
 git clone <repo> && open index.html
@@ -50,9 +50,14 @@ page and clearly marked as not built. If that sounds useful, the page says how t
 
 ## Privacy
 
-Nothing leaves your browser. There is no analytics, no cookie, no beacon, no font fetched from a
-CDN, and no third-party request of any kind. The whole program is in one file; `grep` it for
-`fetch`, `XMLHttpRequest` and `sendBeacon` and you will find none.
+Nothing you paste leaves your browser. There is no cookie, no third-party analytics, and no font
+fetched from a CDN. To measure whether anyone wants the AI version, the page loads a 1x1 image from
+our own server (`leesotomedical.com/lab/b.gif`) up to three times: when the page opens, the first
+"Read it" click, and a click on "I want the AI version". Each request carries only the event name,
+the page name and an optional `src` link label; like any web request, the server log records your
+IP address and browser (as does the Cloudflare front end). The click is counted even if you never send
+the email, so it is an upper bound on real requests. That code is the last `<script>` block in `index.html` — it never reads the
+text box. There is no `fetch`, `XMLHttpRequest` or `sendBeacon`.
 
 ## Licence
 

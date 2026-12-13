@@ -213,19 +213,22 @@ footer{padding:34px 0 70px;font-family:var(--mono);font-size:11px;color:var(--in
   version that understands the instruction is worth making.</p>
   <div class="signup">
     <p style="margin:0 0 4px"><strong>Tell me about the request that went wrong.</strong></p>
-    <p style="margin:0;font-size:15.4px">There is no form and no mailing list — deliberately.
-    If you found this through a discussion thread, <strong>reply there</strong>: what you asked,
-    what the agent did instead, and whether seeing the two readings up front would have caught it.
-    A reply in the open is more useful than a private note, because everyone else reading can
-    disagree with it.</p>
+    <p style="margin:0;font-size:15.4px">If you would use the version that understands the
+    instruction, say so with one click. It opens an email to us; the click itself is counted, but no email is sent unless you send it.
+    If you found this through a discussion thread, a reply there is just as useful.</p>
+    <p style="margin:14px 0 0"><a class="btn" id="want" href="mailto:jayl32326@gmail.com?subject=The%20Brief%20-%20I%20want%20the%20AI%20version">I want the AI version</a></p>
     <p style="margin:12px 0 0;font-size:15.4px">The question I actually want answered:
     <strong>when your agent misunderstood you, was the missing piece something this instrument
     would have shown you?</strong> If the answer is no, that is the more useful reply.</p>
     <p class="disclose">
-      No form, no account, no sign-up, no cookie, no analytics, no tracking of any kind on this
-      page. Nothing you paste into the tool is transmitted anywhere — it never leaves your browser,
-      which you can confirm by reading the source or pulling your network cable. There is no
-      address here to harvest and no list to join, because neither exists yet.
+      No form, no account, no cookie, no third-party analytics. To learn whether anyone wants this,
+      the page sends up to three counter pings to our own server: page opened, "Read it"
+      clicked, and the button above clicked. Each ping carries no name and none of your text — only
+      the event, the page name, and a <code>src</code> label if your link had one. As with any web
+      request, our server's access log and its Cloudflare front end see your IP address and
+      browser. Nothing you paste into the
+      tool is transmitted anywhere — it never leaves your browser, which you can confirm by
+      reading the source.
     </p>
   </div>
 </section>
@@ -275,6 +278,18 @@ document.getElementById("ex2").onclick=()=>{document.getElementById("req").value
 document.getElementById("req").addEventListener("input",read);
 
 document.getElementById("req").value=V; read();
+</script>
+<script>
+/* demand-check beacon: first-party 1x1 GIF on our own server; event names only, never the pasted text. */
+(function(){
+  var B="https://leesotomedical.com/lab/b.gif", I="the-brief";
+  var m=/[?&]src=([A-Za-z0-9_-]{1,64})/.exec(location.search), S=m?m[1]:"direct", sent={};
+  function ping(e){ if(sent[e])return; sent[e]=1; new Image().src=B+"?e="+e+"&i="+I+"&s="+S+"&t="+Date.now(); }
+  ping("view");
+  function on(id,e){ var el=document.getElementById(id); if(el) el.addEventListener("click",function(){ping(e);}); }
+  on("read","cta");
+  on("want","signup");
+})();
 </script>
 </body>
 </html>
